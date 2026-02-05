@@ -1,0 +1,1557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AIDRA Ticketing System</title>
+  <style>
+    :root {
+      --primary: #4f46e5;
+      --primary-soft: rgba(79, 70, 229, 0.1);
+      --accent: #f97316;
+      --bg-dark: #050816;
+      --bg-elevated: #0b1020;
+      --text-main: #f9fafb;
+      --text-muted: #9ca3af;
+      --border-subtle: rgba(148, 163, 184, 0.35);
+      --shadow-soft: 0 22px 45px rgba(15, 23, 42, 0.9);
+      --radius-lg: 18px;
+      --radius-pill: 999px;
+      --nav-height: 72px;
+      --transition-fast: 0.18s ease-out;
+      --transition-med: 0.24s ease-out;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+        "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top left, #111827, #020617 55%);
+      color: var(--text-main);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .page-shell {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* NAVBAR */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(18px);
+      background: linear-gradient(
+          to bottom,
+          rgba(2, 6, 23, 0.96),
+          rgba(2, 6, 23, 0.82),
+          transparent
+        );
+      border-bottom: 1px solid rgba(15, 23, 42, 0.7);
+    }
+
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 16px;
+      height: var(--nav-height);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 14px;
+      background: radial-gradient(circle at 10% 0, #22d3ee, #4f46e5 55%, #0f172a);
+      box-shadow: 0 0 0 1px rgba(148, 163, 184, 0.45),
+        0 18px 35px rgba(15, 23, 42, 0.85);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: 0.05em;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand-title {
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      font-size: 14px;
+      text-transform: uppercase;
+    }
+
+    .brand-subtitle {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--text-muted);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 14px;
+    }
+
+    .nav-link {
+      position: relative;
+      padding: 6px 0;
+      color: var(--text-muted);
+      transition: color var(--transition-fast);
+      cursor: pointer;
+    }
+
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #22d3ee, #4f46e5, #a855f7);
+      transition: width var(--transition-fast);
+    }
+
+    .nav-link:hover {
+      color: #e5e7eb;
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .icon-button {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.55);
+      background: radial-gradient(circle at 0 0, #111827, #020617);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform var(--transition-fast),
+        box-shadow var(--transition-fast),
+        border-color var(--transition-fast),
+        background var(--transition-fast);
+    }
+
+    .icon-button img {
+      width: 18px;
+      height: 18px;
+      filter: drop-shadow(0 0 6px rgba(15, 23, 42, 0.9));
+    }
+
+    .icon-button:hover {
+      transform: translateY(-1px);
+      border-color: rgba(249, 115, 22, 0.9);
+      box-shadow: 0 12px 25px rgba(15, 23, 42, 0.85);
+      background: radial-gradient(circle at 10% 0, #111827, #020617 70%);
+    }
+
+    .login-btn {
+      padding: 8px 18px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      background: linear-gradient(120deg, #111827, #020617);
+      color: #e5e7eb;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: box-shadow var(--transition-med),
+        transform var(--transition-fast),
+        border-color var(--transition-med),
+        background var(--transition-med);
+    }
+
+    .login-btn span.dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 25% 0, #22c55e, #22c55e 60%, #166534);
+      box-shadow: 0 0 8px rgba(34, 197, 94, 0.9);
+    }
+
+    .login-btn:hover {
+      transform: translateY(-1px);
+      border-color: rgba(79, 70, 229, 0.85);
+      background: radial-gradient(circle at 0 0, #111827, #020617 80%);
+      box-shadow: 0 16px 32px rgba(15, 23, 42, 0.85);
+    }
+
+    .nav-toggle {
+      display: none;
+    }
+
+    /* HERO */
+    main {
+      flex: 1;
+    }
+
+    .hero {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 32px 16px 56px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 32px;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 10px 4px 4px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      background: radial-gradient(circle at 0 0, #0f172a, #020617);
+      box-shadow: 0 16px 32px rgba(15, 23, 42, 0.8);
+      margin-bottom: 16px;
+    }
+
+    .hero-badge-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 0 0, #22d3ee, #4f46e5 65%, #a855f7);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.95);
+    }
+
+    .hero-badge-text {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .hero-title {
+      font-size: clamp(32px, 4vw, 40px);
+      line-height: 1.04;
+      letter-spacing: 0.02em;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .hero-title span.highlight {
+      background: linear-gradient(120deg, #22d3ee, #4f46e5, #a855f7, #f97316);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: 14px;
+      color: var(--text-muted);
+      max-width: 420px;
+      margin-bottom: 22px;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .primary-cta {
+      padding: 10px 20px;
+      border-radius: var(--radius-pill);
+      border: none;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      background: linear-gradient(120deg, #4f46e5, #22d3ee);
+      color: #f9fafb;
+      box-shadow: 0 18px 40px rgba(37, 99, 235, 0.55);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .primary-cta::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 0 0, rgba(248, 250, 252, 0.25), transparent 65%);
+      mix-blend-mode: screen;
+      opacity: 0;
+      transition: opacity var(--transition-med);
+    }
+
+    .primary-cta:hover::after {
+      opacity: 1;
+    }
+
+    .secondary-cta {
+      font-size: 13px;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .secondary-cta span.arrow {
+      font-size: 16px;
+      transform: translateY(1px);
+    }
+
+    .hero-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-top: 10px;
+      font-size: 12px;
+    }
+
+    .metric {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-muted);
+    }
+
+    .metric strong {
+      font-size: 18px;
+      color: #e5e7eb;
+    }
+
+    .hero-media {
+      position: relative;
+    }
+
+    .hero-card {
+      border-radius: 26px;
+      overflow: hidden;
+      background:
+        linear-gradient(160deg, rgba(15, 23, 42, 0.95), rgba(15, 23, 42, 0.92)),
+        url("assets/images/bg.jpg") center/cover no-repeat;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      min-height: 260px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      isolation: isolate;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 0 0, rgba(56, 189, 248, 0.2), transparent 55%),
+        radial-gradient(circle at 100% 100%, rgba(248, 250, 252, 0.1), transparent 60%);
+      mix-blend-mode: screen;
+      opacity: 0.9;
+    }
+
+    .hero-card-top {
+      padding: 18px 20px 10px;
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .hero-card-badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      color: #e5e7eb;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hero-card-badge span.dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 25% 0, #22c55e, #16a34a 70%, #166534);
+      box-shadow: 0 0 10px rgba(34, 197, 94, 0.9);
+    }
+
+    .hero-card-tag {
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      color: var(--text-muted);
+    }
+
+    .hero-card-body {
+      padding: 8px 20px 18px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-card-title {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .hero-card-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .hero-card-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 12px;
+    }
+
+    .hero-card-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pill {
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.65);
+      background: rgba(15, 23, 42, 0.8);
+      color: #e5e7eb;
+      font-size: 11px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .pill-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 25% 0, #22d3ee, #0ea5e9 70%, #0369a1);
+    }
+
+    .hero-card-cta {
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-size: 12px;
+      background: linear-gradient(120deg, #4f46e5, #22c55e);
+      color: #f9fafb;
+      box-shadow: 0 14px 30px rgba(22, 163, 74, 0.55);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hero-floating-card {
+      position: absolute;
+      bottom: -18px;
+      right: 8px;
+      padding: 10px 12px;
+      border-radius: 16px;
+      background: radial-gradient(circle at 0 0, #111827, #020617);
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      box-shadow: 0 18px 35px rgba(15, 23, 42, 0.9);
+      font-size: 11px;
+      width: 210px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .hero-floating-card strong {
+      font-size: 12px;
+    }
+
+    .hero-floating-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hero-floating-row span.label {
+      color: var(--text-muted);
+      font-size: 11px;
+    }
+
+    .hero-progress {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.85);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero-progress-fill {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, #22c55e, #4f46e5);
+      width: 78%;
+    }
+
+    /* SECTIONS */
+    .section {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 8px 16px 40px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .section-kicker {
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .section-description {
+      font-size: 13px;
+      color: var(--text-muted);
+      max-width: 480px;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: radial-gradient(circle at 0 0, #0b1020, #020617 80%);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-subtle);
+      padding: 16px 16px 14px;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.85);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 0 0, rgba(248, 250, 252, 0.09), transparent 55%);
+      opacity: 0.9;
+      pointer-events: none;
+    }
+
+    .card-badge {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .card-text {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .chip {
+      border-radius: 999px;
+      padding: 3px 8px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(55, 65, 81, 0.85);
+      font-size: 11px;
+      color: #e5e7eb;
+    }
+
+    /* About & Contact */
+    .split-section {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 20px;
+      align-items: flex-start;
+    }
+
+    .about-card,
+    .contact-card {
+      background: radial-gradient(circle at 0 0, #020617, #020617 70%);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.9);
+      padding: 18px 18px 16px;
+    }
+
+    .about-card h3,
+    .contact-card h3 {
+      font-size: 16px;
+      margin-bottom: 6px;
+    }
+
+    .about-card p,
+    .contact-card p {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .about-list {
+      margin-top: 10px;
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      font-size: 13px;
+    }
+
+    .about-list li::before {
+      content: "•";
+      margin-right: 6px;
+      color: #22d3ee;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .contact-item span.label {
+      display: block;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: #6b7280;
+      margin-bottom: 2px;
+    }
+
+    .contact-form {
+      margin-top: 12px;
+      display: grid;
+      gap: 8px;
+      font-size: 13px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .field-group label {
+      font-size: 12px;
+      color: #9ca3af;
+    }
+
+    .field-group input,
+    .field-group textarea {
+      background: rgba(15, 23, 42, 0.85);
+      border-radius: 10px;
+      border: 1px solid rgba(55, 65, 81, 0.85);
+      padding: 8px 10px;
+      color: #e5e7eb;
+      outline: none;
+      font-size: 13px;
+      resize: vertical;
+      min-height: 38px;
+    }
+
+    .field-group input::placeholder,
+    .field-group textarea::placeholder {
+      color: #6b7280;
+    }
+
+    .field-group input:focus,
+    .field-group textarea:focus {
+      border-color: rgba(79, 70, 229, 0.9);
+      box-shadow: 0 0 0 1px rgba(79, 70, 229, 0.9);
+    }
+
+    .send-btn {
+      margin-top: 4px;
+      align-self: flex-start;
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      border: none;
+      background: linear-gradient(120deg, #f97316, #facc15);
+      color: #111827;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 16px 30px rgba(180, 83, 9, 0.55);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid rgba(15, 23, 42, 0.9);
+      padding: 16px;
+      font-size: 12px;
+      color: var(--text-muted);
+      background: radial-gradient(circle at top, #020617, #020617 75%);
+    }
+
+    .footer-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .footer-links a {
+      color: #9ca3af;
+      text-decoration: none;
+      font-size: 12px;
+    }
+
+    .footer-links a:hover {
+      color: #e5e7eb;
+    }
+
+    /* CATEGORY MENU (from menu icon) */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(10px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--transition-med);
+      z-index: 30;
+    }
+
+    .overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .category-menu {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: min(340px, 100%);
+      height: 100vh;
+      background: radial-gradient(circle at 0 0, #020617, #020617 75%);
+      border-left: 1px solid rgba(31, 41, 55, 0.9);
+      box-shadow: -20px 0 40px rgba(15, 23, 42, 0.9);
+      transform: translateX(100%);
+      transition: transform var(--transition-med);
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .category-menu.open {
+      transform: translateX(0);
+    }
+
+    .category-menu-header {
+      padding: 18px 18px 12px;
+      border-bottom: 1px solid rgba(31, 41, 55, 0.9);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .category-menu-title {
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: #e5e7eb;
+    }
+
+    .category-menu-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .close-btn {
+      border-radius: 999px;
+      width: 28px;
+      height: 28px;
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      background: radial-gradient(circle at 0 0, #020617, #020617 70%);
+      color: #9ca3af;
+      font-size: 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .category-menu-body {
+      padding: 14px 16px 16px;
+      overflow-y: auto;
+      display: grid;
+      gap: 12px;
+      font-size: 13px;
+    }
+
+    .category-block {
+      border-radius: 14px;
+      border: 1px solid rgba(31, 41, 55, 0.9);
+      background: radial-gradient(circle at 0 0, #020617, #020617 65%);
+      padding: 12px 12px 10px;
+    }
+
+    .category-block h4 {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      margin-bottom: 8px;
+      color: #e5e7eb;
+    }
+
+    .category-block ul {
+      list-style: none;
+      display: grid;
+      gap: 4px;
+    }
+
+    .category-block li {
+      color: var(--text-muted);
+    }
+
+    /* SEARCH BAR OVERLAY FROM SEARCH ICON */
+    .search-panel {
+      position: fixed;
+      top: 12px;
+      left: 50%;
+      transform: translate(-50%, -120%);
+      width: min(520px, calc(100% - 32px));
+      background: radial-gradient(circle at 0 0, #020617, #020617 70%);
+      border-radius: 18px;
+      border: 1px solid rgba(55, 65, 81, 0.95);
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.92);
+      padding: 12px 14px;
+      display: grid;
+      gap: 6px;
+      z-index: 60;
+      transition: transform var(--transition-med), opacity var(--transition-med);
+      opacity: 0;
+    }
+
+    .search-panel.open {
+      transform: translate(-50%, 0);
+      opacity: 1;
+    }
+
+    .search-input-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .search-input-row input {
+      flex: 1;
+      border-radius: 999px;
+      border: 1px solid rgba(55, 65, 81, 0.95);
+      background: rgba(15, 23, 42, 0.95);
+      padding: 9px 12px;
+      color: #e5e7eb;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .search-input-row input::placeholder {
+      color: #6b7280;
+    }
+
+    .search-input-row input:focus {
+      border-color: rgba(79, 70, 229, 0.9);
+      box-shadow: 0 0 0 1px rgba(79, 70, 229, 0.9);
+    }
+
+    .search-hint {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero-media {
+        order: -1;
+      }
+
+      .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .split-section {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+
+      .nav-toggle {
+        display: inline-flex;
+      }
+
+      .hero {
+        padding-top: 24px;
+      }
+
+      .card-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 560px) {
+      .hero-card {
+        min-height: 220px;
+      }
+
+      .hero-floating-card {
+        position: static;
+        margin-top: 12px;
+        width: 100%;
+      }
+
+      .card-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .about-list {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <!-- NAV -->
+    <header>
+      <div class="nav-inner">
+        <div class="brand">
+          <div class="brand-mark">A</div>
+          <div class="brand-text">
+            <div class="brand-title">AIDRA</div>
+            <div class="brand-subtitle">Unified ticketing engine</div>
+          </div>
+        </div>
+
+        <nav class="nav-links">
+          <a class="nav-link" href="#home">Home</a>
+          <a class="nav-link" href="#about">About</a>
+          <a class="nav-link" href="#services">Services</a>
+          <a class="nav-link" href="#contact">Contact</a>
+        </nav>
+
+        <div class="nav-actions">
+          <button class="icon-button" id="searchToggle" aria-label="Search">
+            <img src="assets/icons/search-icon.png" alt="Search" />
+          </button>
+          <button class="icon-button nav-toggle" id="menuToggleMobile" aria-label="Categories menu">
+            <img src="assets/icons/menu-icon.png" alt="Menu" />
+          </button>
+          <button class="login-btn">
+            <span class="dot"></span>
+            <span>Login</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- OVERLAYS -->
+    <div class="overlay" id="overlay"></div>
+
+    <!-- CATEGORY MENU FROM MENU ICON -->
+    <aside class="category-menu" id="categoryMenu" aria-label="Ticket categories">
+      <div class="category-menu-header">
+        <div>
+          <div class="category-menu-title">Ticket categories</div>
+          <div class="category-menu-sub">Browse by mood, move in seconds.</div>
+        </div>
+        <button class="close-btn" id="categoryClose" aria-label="Close menu">&times;</button>
+      </div>
+      <div class="category-menu-body">
+        <div class="category-block">
+          <h4>Entertainment</h4>
+          <ul>
+            <li>Concerts</li>
+            <li>Movies (cinema)</li>
+            <li>Theater plays</li>
+            <li>Comedy shows</li>
+          </ul>
+        </div>
+        <div class="category-block">
+          <h4>Sports</h4>
+          <ul>
+            <li>Basketball games</li>
+            <li>Football / Soccer matches</li>
+            <li>Boxing matches</li>
+          </ul>
+        </div>
+        <div class="category-block">
+          <h4>Attractions</h4>
+          <ul>
+            <li>Amusement parks</li>
+            <li>Theme parks</li>
+            <li>Museums</li>
+            <li>Zoos</li>
+          </ul>
+        </div>
+        <div class="category-block">
+          <h4>Transport</h4>
+          <ul>
+            <li>Bus trips</li>
+            <li>Train rides</li>
+            <li>Airplane flights</li>
+            <li>Ferry rides</li>
+          </ul>
+        </div>
+      </div>
+    </aside>
+
+    <!-- SEARCH PANEL -->
+    <div class="search-panel" id="searchPanel">
+      <div class="search-input-row">
+        <input
+          type="text"
+          placeholder="Search events, attractions or routes..."
+          aria-label="Search tickets"
+        />
+        <button class="icon-button" id="searchClose" aria-label="Close search">
+          <span style="font-size:16px;color:#9ca3af;">&times;</span>
+        </button>
+      </div>
+      <div class="search-hint">
+        Try “weekend concerts”, “theme parks near me” or “early morning train rides”.
+      </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <main>
+      <!-- HERO -->
+      <section class="hero" id="home">
+        <div>
+          <div class="hero-badge">
+            <div class="hero-badge-pill">New &amp; adaptive</div>
+            <div class="hero-badge-text">AIDRA — one brain for every ticket</div>
+          </div>
+
+          <h1 class="hero-title">
+            Turn every
+            <span class="highlight">seat, ride &amp; gate</span>
+            into a smart ticket.
+          </h1>
+          <p class="hero-subtitle">
+            AIDRA is an intelligent ticketing system for entertainment, sports,
+            attractions and transport. Discover, book and move with one frictionless flow.
+          </p>
+
+          <div class="hero-cta-row">
+            <button class="primary-cta">
+              Get tickets in 60s
+              <span>↗</span>
+            </button>
+            <button class="secondary-cta" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">
+              See how AIDRA works <span class="arrow">⟶</span>
+            </button>
+          </div>
+
+          <div class="hero-metrics">
+            <div class="metric">
+              <strong>4</strong>
+              <span>Realms covered<br />Entertainment, sports, attractions, transport.</span>
+            </div>
+            <div class="metric">
+              <strong>24/7</strong>
+              <span>Smart routing<br />No queues, no confusion.</span>
+            </div>
+            <div class="metric">
+              <strong>&lt;60s</strong>
+              <span>From idea to ticket<br />Anywhere AIDRA is live.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-media" aria-hidden="true">
+          <div class="hero-card">
+            <div class="hero-card-top">
+              <div class="hero-card-badge">
+                <span class="dot"></span>
+                Live journeys
+              </div>
+              <div class="hero-card-tag">Tonight • Citywide</div>
+            </div>
+            <div class="hero-card-body">
+              <div class="hero-card-title">Your entire weekend in one pass.</div>
+              <div class="hero-card-sub">
+                Mix concerts, stadium games, theme parks and late‑night buses
+                without juggling five different apps.
+              </div>
+              <div class="hero-card-row">
+                <div class="hero-card-pills">
+                  <span class="pill">
+                    <span class="pill-dot"></span>
+                    Concert floor access
+                  </span>
+                  <span class="pill">
+                    <span class="pill-dot"></span>
+                    Matchday seats
+                  </span>
+                  <span class="pill">
+                    <span class="pill-dot"></span>
+                    Park &amp; rides
+                  </span>
+                </div>
+                <button class="hero-card-cta">
+                  Build my pass
+                  <span>⚡</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-floating-card">
+            <div class="hero-floating-row">
+              <span class="label">AIDRA smart engine</span>
+              <span style="color:#22c55e;">Real‑time optimized</span>
+            </div>
+            <div class="hero-floating-row">
+              <span>Entertainment</span>
+              <span>Sports</span>
+              <span>Attractions</span>
+              <span>Transport</span>
+            </div>
+            <div class="hero-progress" aria-hidden="true">
+              <div class="hero-progress-fill"></div>
+            </div>
+            <div style="font-size:11px;color:var(--text-muted);margin-top:4px;">
+              AIDRA balances time, cost and crowd levels to send every ticket
+              to the right gate at the right second.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SERVICES / CARDS -->
+      <section class="section" id="services">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Services</div>
+            <h2 class="section-title">One system, four worlds of tickets.</h2>
+          </div>
+          <p class="section-description">
+            AIDRA threads your entertainment, sports, attractions and transport
+            tickets into a single, live itinerary. No more tabs, screenshots or
+            printing — just tap, scan and go.
+          </p>
+        </div>
+
+        <div class="card-grid">
+          <article class="card">
+            <div class="card-badge">Entertainment</div>
+            <h3 class="card-title">Concerts, movies &amp; comedy in one queue‑less feed.</h3>
+            <p class="card-text">
+              Discover concerts, cinema slots, theater plays and comedy nights
+              that line up perfectly with your calendar and last bus home.
+            </p>
+            <div class="chip-row">
+              <span class="chip">Concerts</span>
+              <span class="chip">Movies (cinema)</span>
+              <span class="chip">Theater plays</span>
+              <span class="chip">Comedy shows</span>
+            </div>
+            <div class="card-footer">
+              <span>Dynamic seating &amp; instant QR tickets.</span>
+              <span>🎟</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-badge">Sports</div>
+            <h3 class="card-title">Game‑day access that syncs with your route.</h3>
+            <p class="card-text">
+              From courtside to nosebleeds, AIDRA links your seat to live
+              traffic and transport so tip‑off never beats you to the arena.
+            </p>
+            <div class="chip-row">
+              <span class="chip">Basketball games</span>
+              <span class="chip">Football / Soccer matches</span>
+              <span class="chip">Boxing matches</span>
+            </div>
+            <div class="card-footer">
+              <span>Real‑time entry windows &amp; turnstiles.</span>
+              <span>🏟</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-badge">Attractions</div>
+            <h3 class="card-title">Parks, museums &amp; zoos without the waiting lines.</h3>
+            <p class="card-text">
+              AIDRA staggers arrivals at amusement &amp; theme parks, museums
+              and zoos so families glide through gates instead of queuing.
+            </p>
+            <div class="chip-row">
+              <span class="chip">Amusement parks</span>
+              <span class="chip">Theme parks</span>
+              <span class="chip">Museums</span>
+              <span class="chip">Zoos</span>
+            </div>
+            <div class="card-footer">
+              <span>Time‑slots that flex as your day changes.</span>
+              <span>🎡</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- TRANSPORT HIGHLIGHT -->
+      <section class="section">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Transport</div>
+            <h2 class="section-title">Tickets that already know your route.</h2>
+          </div>
+          <p class="section-description">
+            AIDRA doesn’t stop at the venue gate. It carries you there and
+            back with orchestrated bus, train, air and ferry tickets that wrap
+            perfectly around your plans.
+          </p>
+        </div>
+
+        <div class="card-grid">
+          <article class="card">
+            <div class="card-badge">Everyday trips</div>
+            <h3 class="card-title">Bus &amp; train rides that hug your schedule.</h3>
+            <p class="card-text">
+              Swap static timetables for adaptive bus and train tickets that
+              adjust to live delays, crowding and last‑minute plan changes.
+            </p>
+            <div class="chip-row">
+              <span class="chip">Bus trips</span>
+              <span class="chip">Train rides</span>
+            </div>
+            <div class="card-footer">
+              <span>Gate &amp; platform alerts in real time.</span>
+              <span>🚌</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-badge">Long‑haul</div>
+            <h3 class="card-title">Flights, ferries &amp; big journeys in one view.</h3>
+            <p class="card-text">
+              From airplane flights to overnight ferries, AIDRA keeps every
+              barcode, boarding time and connection stitched together.
+            </p>
+            <div class="chip-row">
+              <span class="chip">Airplane flights</span>
+              <span class="chip">Ferry rides</span>
+            </div>
+            <div class="card-footer">
+              <span>Multi‑modal trips without spreadsheet planning.</span>
+              <span>✈️</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-badge">Unified wallet</div>
+            <h3 class="card-title">One ticket wallet across all categories.</h3>
+            <p class="card-text">
+              Entertainment, sports, attractions and transport tickets live in
+              a single AIDRA wallet — sorted by time, not by app logo.
+            </p>
+            <div class="chip-row">
+              <span class="chip">Smart QR passes</span>
+              <span class="chip">Family &amp; group bundles</span>
+              <span class="chip">Instant refunds &amp; swaps</span>
+            </div>
+            <div class="card-footer">
+              <span>Built for busy cities and big weekends.</span>
+              <span>💳</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ABOUT + CONTACT -->
+      <section class="section" id="about">
+        <div class="section-header" style="margin-bottom:16px;">
+          <div>
+            <div class="section-kicker">About</div>
+            <h2 class="section-title">The brain behind your tickets.</h2>
+          </div>
+          <p class="section-description">
+            AIDRA is more than a booking page. It is a real‑time coordination
+            engine that understands flows of people, seats and vehicles —
+            keeping your entire journey in sync.
+          </p>
+        </div>
+
+        <div class="split-section">
+          <article class="about-card">
+            <h3>Why venues &amp; operators choose AIDRA</h3>
+            <p>
+              From packed arenas to quiet museum mornings, AIDRA gives operators
+              live control over capacity, entry waves and transport demand while
+              guests enjoy a magically simple ticket experience.
+            </p>
+            <ul class="about-list">
+              <li>Unified ticketing for events, attractions &amp; travel.</li>
+              <li>Live occupancy signals to reduce queues and crowding.</li>
+              <li>Smart bundles that mix seats, rides and park entries.</li>
+              <li>Clear analytics on every trip &amp; tap.</li>
+            </ul>
+          </article>
+
+          <article class="contact-card" id="contact">
+            <h3>Contact the AIDRA team</h3>
+            <p>
+              Planning to modernize your ticketing stack or launch a new
+              attraction? Share a few details and we will map your first AIDRA
+              journey within days.
+            </p>
+
+            <div class="contact-grid">
+              <div class="contact-item">
+                <span class="label">Email</span>
+                hello@aidra.system
+              </div>
+              <div class="contact-item">
+                <span class="label">Sales</span>
+                partners@aidra.system
+              </div>
+              <div class="contact-item">
+                <span class="label">Support</span>
+                support@aidra.system
+              </div>
+              <div class="contact-item">
+                <span class="label">Hours</span>
+                24/7 for live venues
+              </div>
+            </div>
+
+            <form class="contact-form">
+              <div class="field-group">
+                <label for="name">Name</label>
+                <input id="name" type="text" placeholder="Your full name" />
+              </div>
+              <div class="field-group">
+                <label for="org">Organization</label>
+                <input id="org" type="text" placeholder="Venue / operator / city" />
+              </div>
+              <div class="field-group">
+                <label for="message">How can AIDRA help?</label>
+                <textarea
+                  id="message"
+                  rows="3"
+                  placeholder="Tell us about your events, attractions or routes..."
+                ></textarea>
+              </div>
+              <button type="button" class="send-btn">
+                Send request
+                <span>➜</span>
+              </button>
+            </form>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-inner">
+        <div>
+          &copy; <span id="year"></span> AIDRA Ticketing System. All rights reserved.
+        </div>
+        <div class="footer-links">
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#services">Services</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // Footer year
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const overlay = document.getElementById("overlay");
+    const categoryMenu = document.getElementById("categoryMenu");
+    const categoryClose = document.getElementById("categoryClose");
+    const menuToggleMobile = document.getElementById("menuToggleMobile");
+
+    const searchToggle = document.getElementById("searchToggle");
+    const searchPanel = document.getElementById("searchPanel");
+    const searchClose = document.getElementById("searchClose");
+
+    function openMenu() {
+      categoryMenu.classList.add("open");
+      overlay.classList.add("open");
+    }
+
+    function closeMenu() {
+      categoryMenu.classList.remove("open");
+      overlay.classList.remove("open");
+    }
+
+    function openSearch() {
+      searchPanel.classList.add("open");
+      overlay.classList.add("open");
+      const input = searchPanel.querySelector("input");
+      if (input) {
+        setTimeout(() => input.focus(), 150);
+      }
+    }
+
+    function closeSearch() {
+      searchPanel.classList.remove("open");
+      overlay.classList.remove("open");
+    }
+
+    menuToggleMobile.addEventListener("click", () => {
+      const isOpen = categoryMenu.classList.contains("open");
+      if (isOpen) {
+        closeMenu();
+      } else {
+        closeSearch();
+        openMenu();
+      }
+    });
+
+    categoryClose.addEventListener("click", () => {
+      closeMenu();
+    });
+
+    searchToggle.addEventListener("click", () => {
+      const isOpen = searchPanel.classList.contains("open");
+      if (isOpen) {
+        closeSearch();
+      } else {
+        closeMenu();
+        openSearch();
+      }
+    });
+
+    searchClose.addEventListener("click", () => {
+      closeSearch();
+    });
+
+    overlay.addEventListener("click", () => {
+      closeMenu();
+      closeSearch();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeMenu();
+        closeSearch();
+      }
+    });
+  </script>
+</body>
+</html>
+
