@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Home • AIDRA</title>
+    <link rel="stylesheet" href="/static/app.css" />
+  </head>
+  <body class="home-body">
+    <div class="home-shell" id="homeShell">
+      <header class="home-header">
+        <div class="brand">
+          <div class="brand-mark">A</div>
+          <div class="brand-text">
+            <div class="brand-title">AIDRA</div>
+            <div class="brand-subtitle">Unified ticketing engine</div>
+          </div>
+        </div>
+
+        <div class="home-header-right">
+          <div class="welcome-pill">
+            <span class="welcome-label">Welcome</span>
+            <span class="welcome-name" id="welcomeName">{{ user.name }}</span>
+          </div>
+          <button class="btn-ghost" id="logoutBtn" type="button">Logout</button>
+        </div>
+      </header>
+
+      <main class="home-main">
+        <section class="hero-center" aria-label="Book tickets call to action">
+          <h1 class="hero-title">Book your tickets now</h1>
+          <p class="hero-subtitle">Fast bookings. Smart routing. No queues.</p>
+          <button class="btn-primary btn-large" id="seeMoreBtn" type="button">Click to see more</button>
+        </section>
+      </main>
+    </div>
+
+    <script src="/static/home.js"></script>
+  </body>
+</html>
+

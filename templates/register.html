@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register • AIDRA</title>
+    <link rel="stylesheet" href="/static/app.css" />
+  </head>
+  <body class="auth-body">
+    <div class="auth-shell">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark">A</div>
+          <div class="brand-text">
+            <div class="brand-title">AIDRA</div>
+            <div class="brand-subtitle">Unified ticketing engine</div>
+          </div>
+        </div>
+        <a class="topbar-link" href="/">Back to login</a>
+      </header>
+
+      <main class="auth-main">
+        <section class="auth-card" aria-label="Register form">
+          <h1 class="auth-title">Create your account</h1>
+          <p class="auth-subtitle">One login for tickets, rides, and venues.</p>
+
+          <form id="registerForm" class="form-grid">
+            <div class="field">
+              <label for="name">Name</label>
+              <input id="name" name="name" type="text" autocomplete="name" required placeholder="Your name" />
+            </div>
+            <div class="field">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" autocomplete="email" required placeholder="you@example.com" />
+            </div>
+            <div class="field">
+              <label for="password">Password</label>
+              <input
+                id="password"
+                name="password"
+                type="password"
+                autocomplete="new-password"
+                required
+                placeholder="At least 6 characters"
+              />
+            </div>
+
+            <div class="form-row">
+              <button class="btn-primary" type="submit">Register</button>
+              <a class="btn-ghost" href="/">Login</a>
+            </div>
+
+            <div id="formError" class="form-error" role="alert" aria-live="polite"></div>
+          </form>
+        </section>
+      </main>
+    </div>
+
+    <div id="loginTransition" class="login-transition" aria-hidden="true">
+      <div class="login-transition-card">
+        <div class="login-transition-kicker">Welcome</div>
+        <div id="loginTransitionName" class="login-transition-name">…</div>
+        <div class="login-transition-sub">Account created</div>
+      </div>
+    </div>
+
+    <script src="/static/auth.js"></script>
+  </body>
+</html>
+

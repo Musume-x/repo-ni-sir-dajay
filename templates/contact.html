@@ -1,0 +1,75 @@
+{% extends "authed_base.html" %}
+{% block content %}
+  <section class="section" id="contact">
+    <div class="section-header" style="margin-bottom:16px;">
+      <div>
+        <div class="section-kicker">Contact</div>
+        <h2 class="section-title">Contact the AIDRA team</h2>
+      </div>
+      <p class="section-description">
+        Planning to modernize your ticketing stack or launch a new attraction? Share a few details and we will map
+        your first AIDRA journey within days.
+      </p>
+    </div>
+
+    <div class="split-section">
+      <article class="about-card">
+        <h3>Talk to us</h3>
+        <p>
+          We’ll help with bookings, payments, integrations, or launching new ticket categories. Use the form to send a
+          message and we’ll respond quickly.
+        </p>
+        <ul class="about-list">
+          <li>Venue onboarding and ticket setup.</li>
+          <li>Payments, refunds, and wallet flows.</li>
+          <li>Transport and route bundles.</li>
+          <li>Support tooling and alerts.</li>
+        </ul>
+      </article>
+
+      <article class="contact-card">
+        <h3>Contact details</h3>
+        <p>Reach out anytime — especially for live venues.</p>
+
+        <div class="contact-grid">
+          <div class="contact-item">
+            <span class="label">Email</span>
+            hello@aidra.system
+          </div>
+          <div class="contact-item">
+            <span class="label">Sales</span>
+            partners@aidra.system
+          </div>
+          <div class="contact-item">
+            <span class="label">Support</span>
+            support@aidra.system
+          </div>
+          <div class="contact-item">
+            <span class="label">Hours</span>
+            24/7 for live venues
+          </div>
+        </div>
+
+        <form class="contact-form">
+          <div class="field-group">
+            <label for="name">Name</label>
+            <input id="name" type="text" placeholder="Your full name" />
+          </div>
+          <div class="field-group">
+            <label for="org">Organization</label>
+            <input id="org" type="text" placeholder="Venue / operator / city" />
+          </div>
+          <div class="field-group">
+            <label for="message">How can AIDRA help?</label>
+            <textarea id="message" rows="3" placeholder="Tell us about your events, attractions or routes..."></textarea>
+          </div>
+          <button type="button" class="send-btn">
+            Send request
+            <span>➜</span>
+          </button>
+        </form>
+      </article>
+    </div>
+  </section>
+{% endblock %}
+

@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ title }}</title>
+    <link rel="stylesheet" href="/static/landing.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <!-- NAV -->
+      <header>
+        <div class="nav-inner">
+          <div class="brand">
+            <div class="brand-mark">A</div>
+            <div class="brand-text">
+              <div class="brand-title">AIDRA</div>
+              <div class="brand-subtitle">Unified ticketing engine</div>
+            </div>
+          </div>
+
+          <nav class="nav-links">
+            <a class="nav-link" href="/landing">Home</a>
+            <a class="nav-link" href="/about">About</a>
+            <a class="nav-link" href="/services">Services</a>
+            <a class="nav-link" href="/contact">Contact</a>
+          </nav>
+
+          <div class="nav-actions">
+            <button class="icon-button" id="searchToggle" aria-label="Search">
+              <img src="assets/icons/search-icon.png" alt="Search" />
+            </button>
+            <button class="icon-button nav-toggle" id="menuToggleMobile" aria-label="Categories menu">
+              <img src="assets/icons/menu-icon.png" alt="Menu" />
+            </button>
+            <button class="login-btn" id="userBadge" type="button" aria-label="User menu">
+              <span class="user-initial" id="userInitial">A</span>
+              <span class="user-name" id="userName">{{ user.name }}</span>
+            </button>
+          </div>
+
+          <!-- USER MENU -->
+          <div class="user-menu" id="userMenu" aria-label="User profile menu">
+            <div class="user-menu-header">
+              <div class="user-menu-avatar" id="userMenuAvatar">A</div>
+              <div>
+                <div class="user-menu-name" id="userMenuName">{{ user.name }}</div>
+                <div class="user-menu-email" id="userMenuEmail">{{ user.email }}</div>
+              </div>
+            </div>
+
+            <div class="user-menu-section">
+              <div class="user-menu-section-title">Main profile actions</div>
+              <div class="user-menu-list">
+                <button class="user-menu-item" type="button" data-action="tickets">
+                  <span class="user-menu-icon">🎫</span>
+                  <div>
+                    <div class="user-menu-item-title">My Tickets</div>
+                    <div class="user-menu-item-sub">
+                      View your active, upcoming, and past tickets — including QR codes and changes.
+                    </div>
+                  </div>
+                </button>
+
+                <button class="user-menu-item" type="button" data-action="history">
+                  <span class="user-menu-icon">🧾</span>
+                  <div>
+                    <div class="user-menu-item-title">Booking History</div>
+                    <div class="user-menu-item-sub">
+                      See all previous purchases with event name, date, venue, and payment status.
+                    </div>
+                  </div>
+                </button>
+
+                <button class="user-menu-item" type="button" data-action="payments">
+                  <span class="user-menu-icon">💳</span>
+                  <div>
+                    <div class="user-menu-item-title">Payments &amp; Wallet</div>
+                    <div class="user-menu-item-sub">
+                      Manage saved cards and wallets, refunds, and download invoices or receipts.
+                    </div>
+                  </div>
+                </button>
+
+                <button class="user-menu-item" type="button" data-action="notifications">
+                  <span class="user-menu-icon">🔔</span>
+                  <div>
+                    <div class="user-menu-item-title">Notifications &amp; Alerts</div>
+                    <div class="user-menu-item-sub">
+                      Control event reminders, changes, and limited-time offers.
+                    </div>
+                  </div>
+                </button>
+
+                <button class="user-menu-item" type="button" data-action="settings">
+                  <span class="user-menu-icon">⚙️</span>
+                  <div>
+                    <div class="user-menu-item-title">Account Settings</div>
+                    <div class="user-menu-item-sub">
+                      Update your details, change password, and manage security options.
+                    </div>
+                  </div>
+                </button>
+
+                <button class="user-menu-item" type="button" data-action="preferences">
+                  <span class="user-menu-icon">🎨</span>
+                  <div>
+                    <div class="user-menu-item-title">Preferences</div>
+                    <div class="user-menu-item-sub">
+                      Choose favourite categories, locations, and light/dark mode.
+                    </div>
+                  </div>
+                </button>
+
+                <button class="user-menu-item" type="button" data-action="support">
+                  <span class="user-menu-icon">🧑‍💼</span>
+                  <div>
+                    <div class="user-menu-item-title">Support &amp; Help</div>
+                    <div class="user-menu-item-sub">
+                      Visit the help centre, contact support, or report an issue.
+                    </div>
+                  </div>
+                </button>
+              </div>
+            </div>
+
+            <div class="user-menu-divider"></div>
+
+            <div class="user-menu-section">
+              <div class="user-menu-section-title">Smart extras</div>
+              <div class="user-menu-list">
+                <button class="user-menu-item" type="button" data-action="quick-book">
+                  <span class="user-menu-icon">⚡</span>
+                  <div>
+                    <div class="user-menu-item-title">Quick Book Again</div>
+                    <div class="user-menu-item-sub">
+                      Re-book similar events or trips in just a few taps.
+                    </div>
+                  </div>
+                </button>
+
+                <button class="user-menu-item" type="button" data-action="watchlist">
+                  <span class="user-menu-icon">⭐</span>
+                  <div>
+                    <div class="user-menu-item-title">Saved Events / Watchlist</div>
+                    <div class="user-menu-item-sub">
+                      Keep track of events you are watching for later.
+                    </div>
+                  </div>
+                </button>
+
+                <button class="user-menu-item" type="button" data-action="calendar">
+                  <span class="user-menu-icon">📅</span>
+                  <div>
+                    <div class="user-menu-item-title">Calendar Sync</div>
+                    <div class="user-menu-item-sub">
+                      Add your tickets to your calendar so you never miss a show.
+                    </div>
+                  </div>
+                </button>
+
+                <button class="user-menu-item" type="button" data-action="loyalty">
+                  <span class="user-menu-icon">🏅</span>
+                  <div>
+                    <div class="user-menu-item-title">Loyalty Points</div>
+                    <div class="user-menu-item-sub">
+                      Earn and redeem points every time you book with AIDRA.
+                    </div>
+                  </div>
+                </button>
+              </div>
+            </div>
+
+            <div class="user-menu-divider"></div>
+
+            <button class="user-menu-item user-menu-signout" type="button" data-action="signout">
+              <span class="user-menu-icon">🚪</span>
+              <div>
+                <div class="user-menu-item-title">Sign Out</div>
+                <div class="user-menu-item-sub">Securely log out of your account.</div>
+              </div>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- OVERLAYS -->
+      <div class="overlay" id="overlay"></div>
+
+      <!-- CATEGORY MENU FROM MENU ICON -->
+      <aside class="category-menu" id="categoryMenu" aria-label="Ticket categories">
+        <div class="category-menu-header">
+          <div>
+            <div class="category-menu-title">Ticket categories</div>
+            <div class="category-menu-sub">Browse by mood, move in seconds.</div>
+          </div>
+          <button class="close-btn" id="categoryClose" aria-label="Close menu">&times;</button>
+        </div>
+        <div class="category-menu-body">
+          <div class="category-block">
+            <h4>Entertainment</h4>
+            <ul>
+              <li>Concerts</li>
+              <li>Movies (cinema)</li>
+              <li>Theater plays</li>
+              <li>Comedy shows</li>
+            </ul>
+          </div>
+          <div class="category-block">
+            <h4>Sports</h4>
+            <ul>
+              <li>Basketball games</li>
+              <li>Football / Soccer matches</li>
+              <li>Boxing matches</li>
+            </ul>
+          </div>
+          <div class="category-block">
+            <h4>Attractions</h4>
+            <ul>
+              <li>Amusement parks</li>
+              <li>Theme parks</li>
+              <li>Museums</li>
+              <li>Zoos</li>
+            </ul>
+          </div>
+          <div class="category-block">
+            <h4>Transport</h4>
+            <ul>
+              <li>Bus trips</li>
+              <li>Train rides</li>
+              <li>Airplane flights</li>
+              <li>Ferry rides</li>
+            </ul>
+          </div>
+        </div>
+      </aside>
+
+      <!-- SEARCH PANEL -->
+      <div class="search-panel" id="searchPanel">
+        <div class="search-input-row">
+          <input type="text" placeholder="Search events, attractions or routes..." aria-label="Search tickets" />
+          <button class="icon-button" id="searchClose" aria-label="Close search">
+            <span style="font-size:16px;color:#9ca3af;">&times;</span>
+          </button>
+        </div>
+        <div class="search-hint">Try “weekend concerts”, “theme parks near me” or “early morning train rides”.</div>
+      </div>
+
+      <!-- MAIN CONTENT -->
+      <main>
+        {% block content %}{% endblock %}
+      </main>
+
+      <!-- FOOTER -->
+      <footer>
+        <div class="footer-inner">
+          <div>&copy; <span id="year"></span> AIDRA Ticketing System. All rights reserved.</div>
+          <div class="footer-links">
+            <a href="/landing">Home</a>
+            <a href="/about">About</a>
+            <a href="/services">Services</a>
+            <a href="/contact">Contact</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script>
+      document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+    <script src="/static/landing.js"></script>
+  </body>
+</html>
+
