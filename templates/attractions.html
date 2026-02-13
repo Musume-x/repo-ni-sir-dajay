@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Attractions Realm • AIDRA</title>
+    <link rel="stylesheet" href="/static/realms.css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="realm-body realm-body-attractions">
+    <div class="realm-shell">
+      <header class="realm-header">
+        <div class="realm-nav">
+          <div class="brand">
+            <div class="brand-mark">AI</div>
+            <div class="brand-text">
+              <div class="brand-title">AIDRA</div>
+              <div class="brand-subtitle">Attractions realm</div>
+            </div>
+          </div>
+          <div class="home-header-right">
+            <div class="welcome-pill">
+              <span class="welcome-label">Signed in</span>
+              <span class="welcome-name">{{ user.name }}</span>
+            </div>
+            <button class="btn-ghost" type="button" onclick="window.location.href='/experience'">Back</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="realm-main">
+        <!-- Hero -->
+        <section class="realm-hero">
+          <div class="realm-hero-inner">
+            <div>
+              <div class="realm-tag">ATTRACTIONS REALM</div>
+              <h1 class="realm-title">Discover iconic moments.</h1>
+              <p class="realm-subline">Landmarks. Galleries. Theme parks. Curated days out.</p>
+              <p class="realm-subtext">
+                AIDRA turns cities into curated journeys — from quiet museum mornings to golden‑hour skyline cruises.
+              </p>
+            </div>
+            <div class="realm-feature-card">
+              <div class="realm-countdown">Featured attraction • Available today</div>
+              <div class="realm-feature-title">Old City Museum – After Hours Private Viewing</div>
+              <div class="realm-feature-sub">
+                Limited‑capacity night access with guided tour paths and integrated “skip the line” entry.
+              </div>
+              <div class="flex items-center justify-between mt-2">
+                <div class="realm-meta">Tonight • Timed entry slots • From ₱1,200</div>
+                <button
+                  class="realm-book-btn"
+                  data-ticket-button
+                  data-realm="Attractions"
+                  data-title="Old City Museum – After Hours"
+                  data-price="1200"
+                  type="button"
+                >
+                  Book now
+                  <span>↗</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Layout -->
+        <section class="realm-layout">
+          <!-- Left: Top rated + categories -->
+          <div>
+            <h2 class="realm-section-title">Top rated attractions</h2>
+            <div class="realm-scroll-row">
+              <article class="realm-scroll-card">
+                <div class="realm-scroll-title">Skyline Observation Deck</div>
+                <div class="realm-scroll-sub">4.9 ★ • Sunset and city‑light sessions.</div>
+                <button
+                  class="realm-book-btn"
+                  style="margin-top:8px;padding-inline:14px;font-size:11px;"
+                  data-ticket-button
+                  data-realm="Attractions"
+                  data-title="Skyline Observation Deck"
+                  data-price="900"
+                  type="button"
+                >
+                  Book
+                </button>
+              </article>
+              <article class="realm-scroll-card">
+                <div class="realm-scroll-title">Riverside Night Cruise</div>
+                <div class="realm-scroll-sub">4.8 ★ • Live music and tasting menu.</div>
+                <button
+                  class="realm-book-btn"
+                  style="margin-top:8px;padding-inline:14px;font-size:11px;"
+                  data-ticket-button
+                  data-realm="Attractions"
+                  data-title="Riverside Night Cruise"
+                  data-price="1500"
+                  type="button"
+                >
+                  Book
+                </button>
+              </article>
+              <article class="realm-scroll-card">
+                <div class="realm-scroll-title">Historic Quarter Walking Tour</div>
+                <div class="realm-scroll-sub">4.7 ★ • Small‑group guided exploration.</div>
+                <button
+                  class="realm-book-btn"
+                  style="margin-top:8px;padding-inline:14px;font-size:11px;"
+                  data-ticket-button
+                  data-realm="Attractions"
+                  data-title="Historic Quarter Walking Tour"
+                  data-price="700"
+                  type="button"
+                >
+                  Book
+                </button>
+              </article>
+            </div>
+
+            <h2 class="realm-section-title" style="margin-top:22px;">Categories</h2>
+            <div class="realm-grid">
+              <article class="realm-pill-card">
+                <div class="realm-pill-label">🏛 Museums</div>
+                <div class="realm-pill-main">Galleries, history wings and curated collections.</div>
+              </article>
+              <article class="realm-pill-card">
+                <div class="realm-pill-label">🎢 Theme Parks</div>
+                <div class="realm-pill-main">Roller‑coasters, water worlds and family zones.</div>
+              </article>
+              <article class="realm-pill-card">
+                <div class="realm-pill-label">🗺 Guided Tours</div>
+                <div class="realm-pill-main">Walking routes, food trails and city secrets.</div>
+              </article>
+              <article class="realm-pill-card">
+                <div class="realm-pill-label">⛵ Cruises</div>
+                <div class="realm-pill-main">River, bay and sunset skyline cruises.</div>
+              </article>
+              <article class="realm-pill-card">
+                <div class="realm-pill-label">🎭 Cultural</div>
+                <div class="realm-pill-main">Performances, festivals and heritage events.</div>
+              </article>
+              <article class="realm-pill-card">
+                <div class="realm-pill-label">🌿 Nature</div>
+                <div class="realm-pill-main">Botanical gardens and nature reserves.</div>
+              </article>
+            </div>
+          </div>
+
+          <!-- Right: Day planner + skip the line -->
+          <aside>
+            <h2 class="realm-section-title">Day planner</h2>
+            <div class="realm-premium-card">
+              <div class="realm-premium-meta">Build your day</div>
+              <h3 class="realm-premium-title">Curated city itinerary</h3>
+              <p class="realm-premium-sub">
+                Start with a museum, glide through a riverside brunch, then finish at an observation deck — all in one
+                AIDRA pass.
+              </p>
+              <button
+                class="realm-book-btn"
+                data-ticket-button
+                data-realm="Attractions"
+                data-title="AIDRA Day Planner Bundle"
+                data-price="2600"
+                type="button"
+              >
+                Build my day
+              </button>
+            </div>
+
+            <h2 class="realm-section-title" style="margin-top:20px;">Skip the line</h2>
+            <div class="realm-premium-card">
+              <div class="realm-premium-meta">Premium fast‑pass booking</div>
+              <h3 class="realm-premium-title">Priority Gate Access</h3>
+              <p class="realm-premium-sub">
+                Add instant gate priority for supported attractions — perfect for peak weekends and holidays.
+              </p>
+              <button
+                class="realm-book-btn"
+                data-ticket-button
+                data-realm="Attractions"
+                data-title="Priority Gate Fast‑Pass"
+                data-price="800"
+                type="button"
+              >
+                Add fast‑pass
+              </button>
+            </div>
+          </aside>
+        </section>
+      </main>
+    </div>
+
+    <script src="/static/realms.js"></script>
+  </body>
+</html>
+

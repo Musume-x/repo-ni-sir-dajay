@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sports Realm • AIDRA</title>
+    <link rel="stylesheet" href="/static/realms.css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="realm-body realm-body-sports">
+    <div class="realm-shell">
+      <header class="realm-header">
+        <div class="realm-nav">
+          <div class="brand">
+            <div class="brand-mark">AI</div>
+            <div class="brand-text">
+              <div class="brand-title">AIDRA</div>
+              <div class="brand-subtitle">Sports realm</div>
+            </div>
+          </div>
+          <div class="home-header-right">
+            <div class="welcome-pill">
+              <span class="welcome-label">Signed in</span>
+              <span class="welcome-name">{{ user.name }}</span>
+            </div>
+            <button class="btn-ghost" type="button" onclick="window.location.href='/experience'">Back</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="realm-main">
+        <!-- Hero -->
+        <section class="realm-hero">
+          <div class="realm-hero-inner">
+            <div>
+              <div class="realm-tag">SPORTS REALM</div>
+              <h1 class="realm-title">Where legends play.</h1>
+              <p class="realm-subline">Stadium energy. Matchday rituals. Perfect arrivals.</p>
+              <p class="realm-subtext">
+                AIDRA syncs kick‑off, crowds and transport so you never miss the first whistle — or the winning goal.
+              </p>
+            </div>
+            <div class="realm-feature-card">
+              <div class="realm-countdown">Featured match • 01:05:12 to kick‑off</div>
+              <div class="realm-feature-title">City Derby – Night Under the Floodlights</div>
+              <div class="realm-feature-sub">
+                High‑stakes rivalry with dynamic seating and live gate routing. Link your ticket to transport in one tap.
+              </div>
+              <div class="flex items-center justify-between mt-2">
+                <div class="realm-meta">Tonight • Lower bowl &amp; VIP boxes • From ₱2,800</div>
+                <button
+                  class="realm-book-btn"
+                  data-ticket-button
+                  data-realm="Sports"
+                  data-title="City Derby – Night Match"
+                  data-price="2800"
+                  type="button"
+                >
+                  Book now
+                  <span>↗</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Layout -->
+        <section class="realm-layout">
+          <!-- Left: By Sport + Stadium preview -->
+          <div>
+            <h2 class="realm-section-title">By sport type</h2>
+            <div class="realm-grid">
+              <article class="realm-pill-card">
+                <div class="realm-pill-label">⚽ Football</div>
+                <div class="realm-pill-main">League nights, cup ties and derby clashes.</div>
+              </article>
+              <article class="realm-pill-card">
+                <div class="realm-pill-label">🏀 Basketball</div>
+                <div class="realm-pill-main">Arena showdowns and playoff series.</div>
+              </article>
+              <article class="realm-pill-card">
+                <div class="realm-pill-label">🎾 Tennis</div>
+                <div class="realm-pill-main">Centre court sessions and finals.</div>
+              </article>
+              <article class="realm-pill-card">
+                <div class="realm-pill-label">🏎 Motorsport</div>
+                <div class="realm-pill-main">Street circuits and track weekends.</div>
+              </article>
+              <article class="realm-pill-card">
+                <div class="realm-pill-label">🎮 Esports</div>
+                <div class="realm-pill-main">Arena LAN events and stage finals.</div>
+              </article>
+              <article class="realm-pill-card">
+                <div class="realm-pill-label">🏐 More</div>
+                <div class="realm-pill-main">Volleyball, fight nights and local leagues.</div>
+              </article>
+            </div>
+
+            <h2 class="realm-section-title" style="margin-top:22px;">Seat selector preview</h2>
+            <div
+              style="
+                border-radius: 20px;
+                border: 1px solid rgba(148,163,184,0.5);
+                background: radial-gradient(circle at 50% 0, rgba(56,189,248,0.25), transparent 60%),
+                  rgba(15,23,42,0.96);
+                padding: 14px 14px 12px;
+                font-size: 12px;
+                color: rgba(209,213,219,0.95);
+              "
+            >
+              <div style="margin-bottom:6px;">Mini stadium map • preview allocation</div>
+              <div
+                style="
+                  height: 120px;
+                  border-radius: 999px;
+                  border: 1px solid rgba(15,23,42,0.9);
+                  background:
+                    radial-gradient(circle at 50% 50%, rgba(15,23,42,0.9), rgba(15,23,42,1)),
+                    conic-gradient(from 0deg, #22c55e 0deg 80deg, #0ea5e9 80deg 220deg, #f97316 220deg 360deg);
+                  position: relative;
+                  overflow: hidden;
+                "
+              ></div>
+              <div style="margin-top:6px;font-size:11px;color:rgba(148,163,184,0.95);">
+                Connect this view to a full seat map for live selection.
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Premium packages -->
+          <aside>
+            <h2 class="realm-section-title">Premium packages</h2>
+            <div class="realm-premium-card">
+              <div class="realm-premium-meta">VIP box</div>
+              <h3 class="realm-premium-title">Skyline Executive Box</h3>
+              <p class="realm-premium-sub">
+                Private suite, curated menu and concierge‑managed entry windows for your group.
+              </p>
+              <button
+                class="realm-book-btn"
+                data-ticket-button
+                data-realm="Sports"
+                data-title="Skyline Executive Box"
+                data-price="15000"
+                type="button"
+              >
+                Reserve VIP box
+              </button>
+            </div>
+
+            <div class="realm-premium-card" style="margin-top:14px;">
+              <div class="realm-premium-meta">Front row &amp; meet</div>
+              <h3 class="realm-premium-title">Front Row + Meet &amp; Greet</h3>
+              <p class="realm-premium-sub">
+                Courtside or pitch‑side with controlled photo moments and autograph access.
+              </p>
+              <button
+                class="realm-book-btn"
+                data-ticket-button
+                data-realm="Sports"
+                data-title="Front Row + Meet & Greet"
+                data-price="9800"
+                type="button"
+              >
+                Book premium access
+              </button>
+            </div>
+          </aside>
+        </section>
+      </main>
+    </div>
+
+    <script src="/static/realms.js"></script>
+  </body>
+</html>
+

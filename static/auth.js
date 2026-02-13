@@ -11,8 +11,29 @@ function showError(message) {
 function showTransition(name) {
   const overlay = $("loginTransition");
   const nameEl = $("loginTransitionName");
-  if (nameEl) nameEl.textContent = name || "User";
-  if (overlay) overlay.classList.add("show");
+  const phaseWelcome = $("loginPhaseWelcome");
+  const phaseCta = $("loginPhaseCta");
+
+  if (nameEl) nameEl.textContent = name || "Guest";
+  if (!overlay) return;
+
+  overlay.classList.add("show");
+
+  if (phaseWelcome && phaseCta) {
+    phaseWelcome.classList.remove("visible");
+    phaseCta.classList.remove("visible");
+
+    // 1) Show welcome with user name.
+    setTimeout(() => {
+      phaseWelcome.classList.add("visible");
+    }, 500);
+
+    // 2) Transition into CTA.
+    setTimeout(() => {
+      phaseWelcome.classList.remove("visible");
+      phaseCta.classList.add("visible");
+    }, 2100);
+  }
 }
 
 async function postJson(url, payload) {
@@ -54,9 +75,6 @@ async function handleLoginSubmit(e) {
   }
 
   showTransition(data.user?.name);
-  setTimeout(() => {
-    window.location.href = "/home";
-  }, 900);
 }
 
 async function handleRegisterSubmit(e) {
@@ -74,16 +92,20 @@ async function handleRegisterSubmit(e) {
   }
 
   showTransition(data.user?.name);
-  setTimeout(() => {
-    window.location.href = "/home";
-  }, 900);
 }
 
 document.addEventListener("DOMContentLoaded", () => {
   const loginForm = $("loginForm");
   const registerForm = $("registerForm");
+  const toLandingBtn = $("loginToLandingBtn");
 
   if (loginForm) loginForm.addEventListener("submit", handleLoginSubmit);
   if (registerForm) registerForm.addEventListener("submit", handleRegisterSubmit);
+
+  if (toLandingBtn) {
+    toLandingBtn.addEventListener("click", () => {
+      window.location.href = "/landing";
+    });
+  }
 });
 

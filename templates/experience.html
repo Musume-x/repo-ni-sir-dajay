@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Choose Your Realm • AIDRA</title>
+    <link rel="stylesheet" href="/static/app.css" />
+    <link rel="stylesheet" href="/static/landing.css" />
+  </head>
+  <body class="home-body">
+    <header class="realm-header">
+      <div class="realm-nav">
+        <div class="brand">
+          <div class="brand-mark">AI</div>
+          <div class="brand-text">
+            <div class="brand-title">AIDRA</div>
+            <div class="brand-subtitle">Luxury ticketing engine</div>
+          </div>
+        </div>
+
+        <div class="home-header-right">
+          <div class="welcome-pill">
+            <span class="welcome-label">Welcome</span>
+            <span class="welcome-name">{{ user.name }}</span>
+          </div>
+          <button id="experienceLogout" class="btn-ghost" type="button">Logout</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="home-main" style="padding: 0;">
+      <section
+        class="hero-center"
+        style="
+          width: 100%;
+          max-width: none;
+          min-height: 100vh;
+          border-radius: 0;
+          border: none;
+          box-shadow: none;
+          padding: 0;
+          background:
+            linear-gradient(to bottom, rgba(2, 6, 23, 0.9), rgba(2, 6, 23, 0.98)),
+            url('/assets/images/bg.jpg') center/cover no-repeat;
+        "
+      >
+        <div
+          style="
+            position: absolute;
+            inset: 0;
+            background:
+              radial-gradient(circle at 0 0, rgba(15, 23, 42, 0.9), transparent 60%),
+              radial-gradient(circle at 100% 100%, rgba(15, 23, 42, 0.85), rgba(0, 0, 0, 0.9));
+          "
+        ></div>
+
+        <div
+          style="
+            position: relative;
+            z-index: 1;
+            width: min(1100px, 100%);
+            margin: 0 auto;
+            padding: 32px 16px 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 28px;
+          "
+        >
+          <div style="text-align: center; max-width: 640px;">
+            <div
+              style="
+                font-size: 11px;
+                text-transform: uppercase;
+                letter-spacing: 0.22em;
+                color: rgba(156, 163, 175, 0.9);
+                margin-bottom: 6px;
+              "
+            >
+              AIDRA selection hub
+            </div>
+            <h1
+              style="
+                margin: 0 0 10px;
+                font-size: clamp(36px, 5vw, 52px);
+                letter-spacing: 0.04em;
+              "
+            >
+              Choose Your Realm
+            </h1>
+            <p
+              style="
+                margin: 0;
+                font-size: 14px;
+                color: rgba(209, 213, 219, 0.9);
+              "
+            >
+              Step into entertainment, sports, attractions or transport — each realm tuned like its
+              own universe, all stitched together by AIDRA.
+            </p>
+          </div>
+
+          <div
+            class="realm-grid"
+            style="
+              display: grid;
+              grid-template-columns: repeat(2, minmax(0, 1fr));
+              gap: 18px;
+              width: 100%;
+              max-width: 900px;
+            "
+          >
+            <article class="realm-card" data-target="/entertainment">
+              <div class="realm-media realm-media-entertainment"></div>
+              <div class="realm-content">
+                <div class="realm-icon">🎬</div>
+                <h2 class="realm-title">Entertainment</h2>
+                <p class="realm-text">
+                  Concerts, cinema and club nights that play out like a continuous film reel.
+                </p>
+                <button class="realm-button" type="button">Enter realm</button>
+              </div>
+            </article>
+
+            <article class="realm-card" data-target="/sports">
+              <div class="realm-media realm-media-sports"></div>
+              <div class="realm-content">
+                <div class="realm-icon">⚽</div>
+                <h2 class="realm-title">Sports</h2>
+                <p class="realm-text">
+                  Stadium lights, live crowds and perfect arrival windows for every game.
+                </p>
+                <button class="realm-button" type="button">Enter realm</button>
+              </div>
+            </article>
+
+            <article class="realm-card" data-target="/attractions">
+              <div class="realm-media realm-media-attractions"></div>
+              <div class="realm-content">
+                <div class="realm-icon">🏛</div>
+                <h2 class="realm-title">Attractions</h2>
+                <p class="realm-text">
+                  Theme parks, museums and zoos arranged like a private gallery tour.
+                </p>
+                <button class="realm-button" type="button">Enter realm</button>
+              </div>
+            </article>
+
+            <article class="realm-card" data-target="/transport">
+              <div class="realm-media realm-media-transport"></div>
+              <div class="realm-content">
+                <div class="realm-icon">🚆</div>
+                <h2 class="realm-title">Transport</h2>
+                <p class="realm-text">
+                  Buses, trains and flights that bend to your timeline, not the other way around.
+                </p>
+                <button class="realm-button" type="button">Enter realm</button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const cards = document.querySelectorAll(".realm-card");
+        cards.forEach((card) => {
+          const target = card.getAttribute("data-target");
+          const button = card.querySelector(".realm-button");
+          const go = () => {
+            if (target) {
+              window.location.href = target;
+            }
+          };
+          card.addEventListener("click", go);
+          if (button) button.addEventListener("click", (e) => { e.stopPropagation(); go(); });
+        });
+
+        const logout = document.getElementById("experienceLogout");
+        if (logout) {
+          logout.addEventListener("click", async () => {
+            try {
+              await fetch("/api/logout", { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" });
+            } catch (e) {}
+            window.location.href = "/";
+          });
+        }
+      });
+    </script>
+  </body>
+</html>
+

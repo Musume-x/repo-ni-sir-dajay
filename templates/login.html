@@ -5,12 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Login • AIDRA</title>
     <link rel="stylesheet" href="/static/app.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
   </head>
   <body class="auth-body">
     <div class="auth-shell">
       <header class="topbar">
         <div class="brand">
-          <div class="brand-mark">A</div>
+          <div class="brand-mark">AI</div>
           <div class="brand-text">
             <div class="brand-title">AIDRA</div>
             <div class="brand-subtitle">Unified ticketing engine</div>
@@ -46,10 +52,21 @@
     </div>
 
     <div id="loginTransition" class="login-transition" aria-hidden="true">
-      <div class="login-transition-card">
-        <div class="login-transition-kicker">Welcome</div>
-        <div id="loginTransitionName" class="login-transition-name">…</div>
-        <div class="login-transition-sub">Preparing your dashboard</div>
+      <div class="login-transition-inner">
+        <div class="login-logo">A&nbsp;I&nbsp;D&nbsp;R&nbsp;A</div>
+
+        <div id="loginPhaseWelcome" class="login-phase">
+          <div class="login-phase-kicker">Welcome back</div>
+          <div id="loginTransitionName" class="login-phase-name">Guest</div>
+        </div>
+
+        <div id="loginPhaseCta" class="login-phase">
+          <div class="login-phase-kicker">You’re in</div>
+          <div class="login-phase-sub">Book your tickets now.</div>
+          <button id="loginToLandingBtn" type="button" class="login-phase-button">
+            Enter AIDRA experience
+          </button>
+        </div>
       </div>
     </div>
 

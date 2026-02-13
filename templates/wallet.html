@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wallet • AIDRA</title>
+    <link rel="stylesheet" href="/static/app.css" />
+  </head>
+  <body class="home-body">
+    <div class="home-shell ready">
+      <header class="home-header">
+        <div class="brand">
+          <div class="brand-mark">AI</div>
+          <div class="brand-text">
+            <div class="brand-title">AIDRA</div>
+            <div class="brand-subtitle">Unified ticketing engine</div>
+          </div>
+        </div>
+
+        <div class="home-header-right">
+          <div class="welcome-pill">
+            <span class="welcome-label">Wallet</span>
+            <span class="welcome-name">{{ user.name }}</span>
+          </div>
+          <button class="btn-ghost" id="walletBack" type="button">Back</button>
+        </div>
+      </header>
+
+      <main class="home-main" style="align-items:stretch;">
+        <section class="section" style="width:100%;max-width:960px;margin-inline:auto;">
+          <div class="section-header" style="margin-bottom:16px;">
+            <div>
+              <div class="section-kicker">Wallet</div>
+              <h2 class="section-title">Tickets and receipts</h2>
+            </div>
+            <p class="section-description">
+              This wallet groups your recent AIDRA tickets and provides a session receipt you can download.
+            </p>
+          </div>
+
+          {% if tickets %}
+          <div class="card-grid">
+            {% for t in tickets %}
+            <article class="card">
+              <div class="card-badge">{{ t.realm }}</div>
+              <h3 class="card-title">{{ t.title }}</h3>
+              <p class="card-text">
+                Purchased at {{ t.purchased_at }} • Price ₱{{ "%.2f"|format(t.price) }}
+              </p>
+            </article>
+            {% endfor %}
+          </div>
+          {% else %}
+          <p class="section-description">
+            You don’t have any tickets in this session yet. Book from a realm to see them here.
+          </p>
+          {% endif %}
+
+          <div style="margin-top: 18px; font-size: 13px; color: rgba(156,163,175,0.95);">
+            You can download a text receipt for your latest purchase:
+          </div>
+
+          <button
+            class="btn-primary btn-large"
+            type="button"
+            style="margin-top: 10px;"
+            onclick="window.location.href='/receipt';"
+          >
+            Download latest receipt
+          </button>
+        </section>
+      </main>
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const back = document.getElementById("walletBack");
+        if (back) {
+          back.addEventListener("click", () => {
+            window.location.href = "/landing";
+          });
+        }
+      });
+    </script>
+  </body>
+</html>
+

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Tickets • AIDRA</title>
+    <link rel="stylesheet" href="/static/app.css" />
+  </head>
+  <body class="home-body">
+    <div class="home-shell ready">
+      <header class="home-header">
+        <div class="brand">
+          <div class="brand-mark">AI</div>
+          <div class="brand-text">
+            <div class="brand-title">AIDRA</div>
+            <div class="brand-subtitle">My tickets</div>
+          </div>
+        </div>
+
+        <div class="home-header-right">
+          <div class="welcome-pill">
+            <span class="welcome-label">Signed in</span>
+            <span class="welcome-name">{{ user.name }}</span>
+          </div>
+          <button class="btn-ghost" type="button" onclick="window.location.href='/landing'">Back to landing</button>
+        </div>
+      </header>
+
+      <main class="home-main" style="align-items:stretch;">
+        <section class="section" style="width:100%;max-width:960px;margin-inline:auto;">
+          <div class="section-header" style="margin-bottom:16px;">
+            <div>
+              <div class="section-kicker">Overview</div>
+              <h2 class="section-title">Your AIDRA tickets</h2>
+            </div>
+            <p class="section-description">
+              Recent experiences booked across entertainment, sports, attractions and transport.
+            </p>
+          </div>
+
+          {% if tickets %}
+          <div class="card-grid">
+            {% for t in tickets %}
+            <article class="card">
+              <div class="card-badge">{{ t.realm }}</div>
+              <h3 class="card-title">{{ t.title }}</h3>
+              <p class="card-text">
+                Purchased at {{ t.purchased_at }} • Price ₱{{ "%.2f"|format(t.price) }}
+              </p>
+            </article>
+            {% endfor %}
+          </div>
+          {% else %}
+          <p class="section-description">
+            You haven’t booked any tickets in this session yet. Explore a realm and book something to see it here.
+          </p>
+          {% endif %}
+        </section>
+      </main>
+    </div>
+  </body>
+</html>
+

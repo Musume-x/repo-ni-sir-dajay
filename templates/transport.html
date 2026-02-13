@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Transport Realm • AIDRA</title>
+    <link rel="stylesheet" href="/static/realms.css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="realm-body realm-body-transport">
+    <div class="realm-shell">
+      <header class="realm-header">
+        <div class="realm-nav">
+          <div class="brand">
+            <div class="brand-mark">AI</div>
+            <div class="brand-text">
+              <div class="brand-title">AIDRA</div>
+              <div class="brand-subtitle">Transport realm</div>
+            </div>
+          </div>
+          <div class="home-header-right">
+            <div class="welcome-pill">
+              <span class="welcome-label">Signed in</span>
+              <span class="welcome-name">{{ user.name }}</span>
+            </div>
+            <button class="btn-ghost" type="button" onclick="window.location.href='/experience'">Back</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="realm-main">
+        <!-- Hero -->
+        <section class="realm-hero">
+          <div class="realm-hero-inner">
+            <div>
+              <div class="realm-tag">TRANSPORT REALM</div>
+              <h1 class="realm-title">Seamless movement.</h1>
+              <p class="realm-subline">Airport runs. Metro hops. Event shuttles. Chauffeur nights.</p>
+              <p class="realm-subtext">
+                AIDRA wraps every ticket in motion, so getting there and back feels as polished as the main event.
+              </p>
+            </div>
+            <div class="realm-feature-card">
+              <div class="realm-countdown">Featured route • Live availability</div>
+              <div class="realm-feature-title">Arena Night Express – Event Shuttle Loop</div>
+              <div class="realm-feature-sub">
+                Timed shuttles between city centre and major venues, synchronized with your show or match tickets.
+              </div>
+              <div class="flex items-center justify-between mt-2">
+                <div class="realm-meta">Every 10 minutes • From ₱250</div>
+                <button
+                  class="realm-book-btn"
+                  data-ticket-button
+                  data-realm="Transport"
+                  data-title="Arena Night Express Shuttle"
+                  data-price="250"
+                  type="button"
+                >
+                  Book transport
+                  <span>↗</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Layout -->
+        <section class="realm-layout">
+          <!-- Left: Book transport + live availability -->
+          <div>
+            <h2 class="realm-section-title">Book transport</h2>
+            <div class="realm-grid">
+              <article class="realm-pill-card">
+                <div class="realm-pill-label">✈ Airport transfer</div>
+                <div class="realm-pill-main">Private and shared rides to and from terminals.</div>
+              </article>
+              <article class="realm-pill-card">
+                <div class="realm-pill-label">Ⓜ Metro</div>
+                <div class="realm-pill-main">Time‑slotted metro access near events.</div>
+              </article>
+              <article className="realm-pill-card">
+                <div class="realm-pill-label">🚘 Chauffeur</div>
+                <div class="realm-pill-main">Black‑car journeys for premium nights out.</div>
+              </article>
+              <article class="realm-pill-card">
+                <div class="realm-pill-label">🚕 Ride share</div>
+                <div class="realm-pill-main">Coordinated pick‑ups around key venues.</div>
+              </article>
+              <article class="realm-pill-card">
+                <div class="realm-pill-label">🚌 Event shuttle</div>
+                <div class="realm-pill-main">Loops between hubs, hotels and arenas.</div>
+              </article>
+              <article class="realm-pill-card">
+                <div class="realm-pill-label">🚆 Rail</div>
+                <div class="realm-pill-main">Express and local trains matched to events.</div>
+              </article>
+            </div>
+
+            <h2 class="realm-section-title" style="margin-top:22px;">Live availability</h2>
+            <div class="realm-scroll-row">
+              <article class="realm-scroll-card">
+                <div class="realm-scroll-title">City–Arena Metro Line</div>
+                <div class="realm-scroll-sub">Next departures • 19:10 • 19:18 • 19:27</div>
+              </article>
+              <article class="realm-scroll-card">
+                <div class="realm-scroll-title">Airport Express</div>
+                <div class="realm-scroll-sub">Every 20 minutes • Terminal 1 &amp; 2</div>
+              </article>
+              <article class="realm-scroll-card">
+                <div class="realm-scroll-title">Night Chauffeur Pool</div>
+                <div class="realm-scroll-sub">Limited luxury fleet • Pre‑book highly recommended</div>
+              </article>
+            </div>
+          </div>
+
+          <!-- Right: Bundle + upgrade -->
+          <aside>
+            <h2 class="realm-section-title">Bundle with event</h2>
+            <div class="realm-premium-card">
+              <div class="realm-premium-meta">Add transport to your booked event</div>
+              <h3 class="realm-premium-title">Linked Event + Transport Pass</h3>
+              <p class="realm-premium-sub">
+                Attach shuttles, metro or chauffeur segments to tickets you already hold — one barcode for the whole
+                journey.
+              </p>
+              <button
+                class="realm-book-btn"
+                data-ticket-button
+                data-realm="Transport"
+                data-title="Event + Transport Bundle"
+                data-price="1100"
+                type="button"
+              >
+                Add to my night
+              </button>
+            </div>
+
+            <h2 class="realm-section-title" style="margin-top:20px;">Premium upgrade</h2>
+            <div class="realm-premium-card">
+              <div class="realm-premium-meta">Move in style</div>
+              <h3 class="realm-premium-title">Executive Chauffeur Loop</h3>
+              <p class="realm-premium-sub">
+                Door‑to‑door black‑car loop between your hotel, dinner reservation and main event with live coordination.
+              </p>
+              <button
+                class="realm-book-btn"
+                data-ticket-button
+                data-realm="Transport"
+                data-title="Executive Chauffeur Loop"
+                data-price="4200"
+                type="button"
+              >
+                Upgrade my transport
+              </button>
+            </div>
+          </aside>
+        </section>
+      </main>
+    </div>
+
+    <script src="/static/realms.js"></script>
+  </body>
+</html>
+

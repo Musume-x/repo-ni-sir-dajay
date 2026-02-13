@@ -1,5 +1,7 @@
 import os
 import sqlite3
+from datetime import datetime
+from io import BytesIO
 from pathlib import Path
 
 from flask import (
@@ -99,6 +101,13 @@ def create_app() -> Flask:
             return "Landing page not found.", 404
         return send_file(LANDING_PATH)
 
+    @app.get("/experience")
+    def experience_page():
+        gate = require_login()
+        if gate:
+            return gate
+        return render_template("experience.html", title="Experience • AIDRA", user=current_user())
+
     @app.get("/about")
     def about_page():
         gate = require_login()
@@ -186,6 +195,132 @@ def create_app() -> Flask:
     def api_logout():
         session.clear()
         return jsonify({"ok": True})
+
+    @app.get("/wallet")
+    def wallet_page():
+        gate = require_login()
+        if gate:
+            return gate
+        tickets = session.get("tickets", [])
+        return render_template("wallet.html", title="Wallet • AIDRA", user=current_user(), tickets=tickets)
+
+    @app.get("/entertainment")
+    def entertainment_page():
+        gate = require_login()
+        if gate:
+            return gate
+        return render_template("Entertainment.html", title="Entertainment Realm • AIDRA", user=current_user())
+
+    @app.get("/sports")
+    def sports_page():
+        gate = require_login()
+        if gate:
+            return gate
+        return render_template("Sports.html", title="Sports Realm • AIDRA", user=current_user())
+
+    @app.get("/attractions")
+    def attractions_page():
+        gate = require_login()
+        if gate:
+            return gate
+        return render_template("Attractions.html", title="Attractions Realm • AIDRA", user=current_user())
+
+    @app.get("/transport")
+    def transport_page():
+        gate = require_login()
+        if gate:
+            return gate
+        return render_template("Transport.html", title="Transport Realm • AIDRA", user=current_user())
+
+    @app.get("/mytickets")
+    def mytickets_page():
+        gate = require_login()
+        if gate:
+            return gate
+        tickets = session.get("tickets", [])
+        return render_template("mytickets.html", title="My Tickets • AIDRA", user=current_user(), tickets=tickets)
+
+    @app.post("/api/purchase")
+    def api_purchase():
+        gate = require_login()
+        if gate:
+            return jsonify({"ok": False, "error": "not_authenticated"}), 401
+
+        data = request.get_json(silent=True) or {}
+        title = (data.get("title") or "").strip()
+        realm = (data.get("realm") or "").strip()
+        try:
+            price = float(data.get("price") or 0)
+        except (TypeError, ValueError):
+            price = 0.0
+
+        if not title or not realm:
+            return jsonify({"ok": False, "error": "missing_fields"}), 400
+
+        purchase = {
+            "title": title,
+            "realm": realm,
+            "price": price,
+            "purchased_at": datetime.utcnow().strftime("%Y-%m-%d %H:%M:%S UTC"),
+        }
+
+        tickets = session.get("tickets", [])
+        tickets.append(purchase)
+        session["tickets"] = tickets
+        session["last_purchase"] = purchase
+
+        return jsonify({"ok": True, "purchase": purchase})
+
+    @app.get("/receipt")
+    def download_receipt():
+        """Download a text receipt for the current session user and last purchase."""
+        user = current_user()
+        if not user:
+            return redirect(url_for("login_page"))
+
+        now = datetime.utcnow().strftime("%Y-%m-%d %H:%M:%S UTC")
+        purchase = session.get("last_purchase")
+
+        lines = [
+            "AIDRA Ticketing Receipt",
+            "-----------------------",
+            f"Issued at: {now}",
+            "",
+            f"Customer: {user['name']} <{user['email']}>",
+            "",
+        ]
+
+        if purchase:
+            lines.extend(
+                [
+                    "Purchase details:",
+                    f"  Realm : {purchase.get('realm')}",
+                    f"  Title : {purchase.get('title')}",
+                    f"  Price : ₱{purchase.get('price')}",
+                    f"  Time  : {purchase.get('purchased_at')}",
+                    "",
+                ]
+            )
+        else:
+            lines.extend(
+                [
+                    "No purchases were recorded in this session.",
+                    "",
+                ]
+            )
+
+        lines.append("Thank you for travelling with AIDRA.")
+        content = "\n".join(lines).encode("utf-8")
+
+        buffer = BytesIO(content)
+        buffer.seek(0)
+
+        return send_file(
+            buffer,
+            mimetype="text/plain; charset=utf-8",
+            as_attachment=True,
+            download_name="aidra-receipt.txt",
+        )
 
     return app
 
