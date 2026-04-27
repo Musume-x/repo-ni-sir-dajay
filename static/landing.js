@@ -173,8 +173,25 @@ userMenuButtons.forEach((btn) => {
       return;
     }
 
-    // Placeholder for future sections like My Tickets, History, etc.
+    const routes = {
+      tickets: "/mytickets",
+      history: "/booking-history",
+      payments: "/wallet",
+      notifications: "/notifications",
+      settings: "/account",
+      preferences: "/preferences",
+      support: "/support",
+      "quick-book": "/experience",
+      watchlist: "/watchlist",
+      calendar: "/calendar",
+      loyalty: "/loyalty",
+    };
+
+    const target = routes[action];
     closeUserMenu();
+    if (target) {
+      window.location.href = target;
+    }
   });
 });
 

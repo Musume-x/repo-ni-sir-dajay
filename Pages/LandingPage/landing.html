@@ -324,19 +324,19 @@
                   <AnimatedLogo />
                   </div>
                 <nav className="hidden md:flex items-center gap-8 text-[0.7rem] uppercase tracking-[0.28em] text-white/60">
-                  <a href="#home" className="hover:text-white transition-colors duration-300 ease-in-out">
+                  <a href="/landing" className="hover:text-white transition-colors duration-300 ease-in-out">
                     Home
                   </a>
-                  <a href="#entertainment" className="hover:text-white transition-colors duration-300 ease-in-out">
+                  <a href="/entertainment" className="hover:text-white transition-colors duration-300 ease-in-out">
                     Entertainment
                   </a>
-                  <a href="#sports" className="hover:text-white transition-colors duration-300 ease-in-out">
+                  <a href="/sports" className="hover:text-white transition-colors duration-300 ease-in-out">
                     Sports
                   </a>
-                  <a href="#attractions" className="hover:text-white transition-colors duration-300 ease-in-out">
+                  <a href="/attractions" className="hover:text-white transition-colors duration-300 ease-in-out">
                     Attractions
                   </a>
-                  <a href="#transport" className="hover:text-white transition-colors duration-300 ease-in-out">
+                  <a href="/transport" className="hover:text-white transition-colors duration-300 ease-in-out">
                     Transport
                   </a>
                 </nav>
@@ -423,14 +423,39 @@
                 </div>
               </button>
 
-                          <button className="user-menu-item" type="button">
+                          <button
+                            className="user-menu-item"
+                            type="button"
+                            onClick={() => {
+                              window.location.href = "/notifications";
+                            }}
+                          >
+                            <span className="user-menu-icon">🔔</span>
+                            <div>
+                              <div className="user-menu-item-title">Notifications &amp; Alerts</div>
+                            </div>
+                          </button>
+
+                          <button
+                            className="user-menu-item"
+                            type="button"
+                            onClick={() => {
+                              window.location.href = "/account";
+                            }}
+                          >
                             <span className="user-menu-icon">⚙️</span>
                 <div>
                               <div className="user-menu-item-title">Account Settings</div>
                 </div>
               </button>
 
-                          <button className="user-menu-item" type="button">
+                          <button
+                            className="user-menu-item"
+                            type="button"
+                            onClick={() => {
+                              window.location.href = "/support";
+                            }}
+                          >
                             <span className="user-menu-icon">🧑‍💼</span>
                 <div>
                               <div className="user-menu-item-title">Support &amp; Help</div>
@@ -444,21 +469,39 @@
                       <div className="user-menu-section">
                         <div className="user-menu-section-title">Smart extras</div>
                         <div className="user-menu-list">
-                          <button className="user-menu-item" type="button">
+                          <button
+                            className="user-menu-item"
+                            type="button"
+                            onClick={() => {
+                              window.location.href = "/experience";
+                            }}
+                          >
                             <span className="user-menu-icon">⚡</span>
             <div>
                               <div className="user-menu-item-title">Quick Book Again</div>
             </div>
           </button>
 
-                          <button className="user-menu-item" type="button">
+                          <button
+                            className="user-menu-item"
+                            type="button"
+                            onClick={() => {
+                              window.location.href = "/watchlist";
+                            }}
+                          >
                             <span className="user-menu-icon">⭐</span>
         <div>
                               <div className="user-menu-item-title">Saved Events / Watchlist</div>
         </div>
                           </button>
 
-                          <button className="user-menu-item" type="button">
+                          <button
+                            className="user-menu-item"
+                            type="button"
+                            onClick={() => {
+                              window.location.href = "/calendar";
+                            }}
+                          >
                             <span className="user-menu-icon">📅</span>
                             <div>
                               <div className="user-menu-item-title">Calendar Sync</div>

@@ -129,6 +129,18 @@ def create_app() -> Flask:
             return gate
         return render_template("contact.html", title="Contact • AIDRA", user=current_user())
 
+    def render_simple_page(*, title: str, heading: str, description: str = ""):
+        gate = require_login()
+        if gate:
+            return gate
+        return render_template(
+            "simple_page.html",
+            title=title,
+            heading=heading,
+            description=description,
+            user=current_user(),
+        )
+
     @app.get("/api/me")
     def api_me():
         user = current_user()
@@ -209,28 +221,28 @@ def create_app() -> Flask:
         gate = require_login()
         if gate:
             return gate
-        return render_template("Entertainment.html", title="Entertainment Realm • AIDRA", user=current_user())
+        return render_template("entertainment.html", title="Entertainment Realm • AIDRA", user=current_user())
 
     @app.get("/sports")
     def sports_page():
         gate = require_login()
         if gate:
             return gate
-        return render_template("Sports.html", title="Sports Realm • AIDRA", user=current_user())
+        return render_template("sports.html", title="Sports Realm • AIDRA", user=current_user())
 
     @app.get("/attractions")
     def attractions_page():
         gate = require_login()
         if gate:
             return gate
-        return render_template("Attractions.html", title="Attractions Realm • AIDRA", user=current_user())
+        return render_template("attractions.html", title="Attractions Realm • AIDRA", user=current_user())
 
     @app.get("/transport")
     def transport_page():
         gate = require_login()
         if gate:
             return gate
-        return render_template("Transport.html", title="Transport Realm • AIDRA", user=current_user())
+        return render_template("transport.html", title="Transport Realm • AIDRA", user=current_user())
 
     @app.get("/mytickets")
     def mytickets_page():
@@ -239,6 +251,70 @@ def create_app() -> Flask:
             return gate
         tickets = session.get("tickets", [])
         return render_template("mytickets.html", title="My Tickets • AIDRA", user=current_user(), tickets=tickets)
+
+    @app.get("/booking-history")
+    def booking_history_page():
+        return render_simple_page(
+            title="Booking History • AIDRA",
+            heading="Booking History",
+            description="Review your past bookings and receipts.",
+        )
+
+    @app.get("/notifications")
+    def notifications_page():
+        return render_simple_page(
+            title="Notifications • AIDRA",
+            heading="Notifications & Alerts",
+            description="Manage event reminders, updates, and offers.",
+        )
+
+    @app.get("/account")
+    def account_settings_page():
+        return render_simple_page(
+            title="Account Settings • AIDRA",
+            heading="Account Settings",
+            description="Update your details and security preferences.",
+        )
+
+    @app.get("/preferences")
+    def preferences_page():
+        return render_simple_page(
+            title="Preferences • AIDRA",
+            heading="Preferences",
+            description="Customize categories, locations, and display options.",
+        )
+
+    @app.get("/support")
+    def support_page():
+        return render_simple_page(
+            title="Support • AIDRA",
+            heading="Support & Help",
+            description="Get help, report issues, or contact support.",
+        )
+
+    @app.get("/watchlist")
+    def watchlist_page():
+        return render_simple_page(
+            title="Watchlist • AIDRA",
+            heading="Saved Events / Watchlist",
+            description="Keep track of events you want to book later.",
+        )
+
+    @app.get("/calendar")
+    def calendar_page():
+        return render_simple_page(
+            title="Calendar Sync • AIDRA",
+            heading="Calendar Sync",
+            description="Connect your bookings to your calendar.",
+        )
+
+    @app.get("/loyalty")
+    def loyalty_page():
+        return render_simple_page(
+            title="Loyalty Points • AIDRA",
+            heading="Loyalty Points",
+            description="Track and redeem points earned from bookings.",
+        )
 
     @app.post("/api/purchase")
     def api_purchase():

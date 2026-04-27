@@ -1,0 +1,22 @@
+{% extends "authed_base.html" %}
+{% block content %}
+  <section class="section">
+    <div class="section-header" style="margin-bottom:16px;">
+      <div>
+        <div class="section-kicker">AIDRA</div>
+        <h2 class="section-title">{{ heading }}</h2>
+      </div>
+      {% if description %}
+        <p class="section-description">{{ description }}</p>
+      {% endif %}
+    </div>
+
+    <article class="about-card">
+      <h3>Coming soon</h3>
+      <p style="color: rgba(209, 213, 219, 0.9);">
+        This area is wired up and ready — you can build out the full experience here next.
+      </p>
+    </article>
+  </section>
+{% endblock %}
+
